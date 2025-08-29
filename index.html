@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ラーメン屋MAP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- ヘッダー -->
+      <header class="header">
+        <h1><span class="icon">🍜</span>ラーメン屋MAP</h1>
+        <p class="subtitle">あなたの周辺のラーメン屋を発見しよう!</p>
+      </header>
+
+      <!-- メインアクションボタン -->
+      <div class="main-actions">
+        <button id="getLocationBtn" class="btn btn-primary">現在位置を取得</button>
+      </div>
+
+      <!-- タブナビゲーション -->
+      <div class="tab-navigation">
+        <button class="tab-btn active" data-tab="map">マップ</button>
+        <button class="tab-btn" data-tab="filter">フィルター</button>
+      </div>
+
+      <!-- タブコンテンツ -->
+      <div class="tab-content">
+        <!-- マップタブ -->
+        <div id="map-tab" class="tab-pane active">
+          <!-- 現在位置とマップ -->
+          <div class="location-map-section">
+            <div class="location-info">
+              <h3><span class="icon">📍</span>現在位置</h3>
+              <div id="locationInfo">
+                <p>位置情報を取得してください</p>
+              </div>
+              <div class="map-legend">
+                <h4>ピンの色の意味</h4>
+                <ul>
+                  <li><span class="pin gold"></span>4.5星以上</li>
+                  <li><span class="pin red"></span>4.0-4.4星</li>
+                  <li><span class="pin blue"></span>3.5-3.9星</li>
+                  <li><span class="pin light-blue"></span>3.0-3.4星</li>
+                  <li><span class="pin green"></span>3.0星未満</li>
+                </ul>
+              </div>
+            </div>
+            <div id="map" class="map-container"></div>
+          </div>
+        </div>
+
+        <!-- フィルタータブ -->
+        <div id="filter-tab" class="tab-pane">
+          <div class="filter-section">
+            <h3><span class="icon">🔍</span>検索条件</h3>
+            <div class="filter-group">
+              <label for="distanceFilter">距離:</label>
+              <select id="distanceFilter">
+                <option value="10">10km以内</option>
+                <option value="20" selected>20km以内</option>
+                <option value="50">50km以内</option>
+                <option value="100">100km以内</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="minRatingFilter">最低評価:</label>
+              <select id="minRatingFilter">
+                <option value="3.0">3.0以上</option>
+                <option value="3.5">3.5以上</option>
+                <option value="4.0" selected>4.0以上</option>
+                <option value="4.5">4.5以上</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="hoursFilter">営業時間:</label>
+              <select id="hoursFilter">
+                <option value="all" selected>すべて</option>
+                <option value="open">現在営業中</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="sortByFilter">並び順:</label>
+              <select id="sortByFilter">
+                <option value="distance" selected>距離順</option>
+                <option value="rating">評価順</option>
+                <option value="name">名前順</option>
+              </select>
+            </div>
+            <button id="resetFiltersBtn" class="btn btn-outline">条件をリセット</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- フッター -->
+      <footer class="footer">
+        <p>&copy;2024 ラーメン屋MAP</p>
+      </footer>
+    </div>
+
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&libraries=places,marker"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
